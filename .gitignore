@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# PNG icons/tiles are generated from build/icon.svg (npm run generate-icons)
+icon.png
+build/icon.png
+build/appx/*.png
+*.log
+.DS_Store

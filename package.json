@@ -1,0 +1,58 @@
+{
+  "name": "toolsbox-suite",
+  "version": "1.0.0",
+  "description": "ToolsBox Suite - 38 outils du quotidien dans une application Windows (PDF, images, texte, dev, travail, calculs), en français, anglais, darija et arabe.",
+  "author": "Ossama Hamrani",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dist": "npm run generate-icons && electron-builder --win appx --x64",
+    "start": "electron .",
+    "generate-icons": "node scripts/generate-icons.js"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "OssamaHamrani.ToolsBoxSuite",
+    "appx": {
+      "applicationId": "ToolsBoxSuite",
+      "backgroundColor": "#0a7d4f",
+      "displayName": "ToolsBox Suite",
+      "identityName": "OssamaHamrani.ToolsBoxSuite",
+      "languages": [
+        "fr-FR",
+        "en-US",
+        "ar-MA"
+      ],
+      "publisher": "CN=A745820B-5DC8-4EF2-ACDF-5519E50CE530",
+      "publisherDisplayName": "Ossama Hamrani"
+    },
+    "copyright": "Copyright © 2026 Ossama Hamrani",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "icon.png",
+      "package.json"
+    ],
+    "productName": "ToolsBox Suite",
+    "win": {
+      "artifactName": "ToolsBoxSuite-${version}.${ext}",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "appx"
+        }
+      ]
+    }
+  }
+}

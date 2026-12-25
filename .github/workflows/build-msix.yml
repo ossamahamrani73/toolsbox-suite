@@ -1,0 +1,39 @@
+name: Build Microsoft Store package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-store-package:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate PNG icons and tiles from build/icon.svg
+        run: npm run generate-icons
+
+      - name: Build AppX package for the Microsoft Store
+        run: npm run dist
+
+      - name: Upload Store package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ToolsBoxSuite-store-package
+          path: |
+            dist/*.appx
+            dist/*.appxupload
+            dist/*.msix
+            dist/*.msixupload
+          if-no-files-found: error
